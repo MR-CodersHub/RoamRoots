@@ -23,9 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="../assets/js/tailwind-config.js"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body class="bg-ivory text-ink dark:bg-forest-950 dark:text-ivory selection:bg-gold-500 selection:text-forest-950">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-full focus:bg-forest-900 focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-ivory">Skip to main content</a>
@@ -108,36 +107,6 @@
 
         <a href="packages.html" class="py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">Pricing</a>
         <a href="contact.html" class="py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">Contact</a>
-
-        <!-- More Utility & Legal Dropdown -->
-        <div class="relative" data-dropdown>
-          <button type="button" data-dropdown-trigger aria-expanded="false" class="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">
-            <span>More</span>
-            <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div data-dropdown-menu class="pointer-events-none opacity-0 translate-y-2 absolute end-0 xl:start-0 xl:end-auto top-full mt-2 w-64 rounded-2xl border border-forest-900/12 bg-ivory p-2.5 shadow-2xl transition-all duration-200 dark:border-gold-400/20 dark:bg-forest-900">
-            <a href="sitemap.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
-              <span class="block text-sm font-medium">Sitemap</span>
-              <span class="block text-xs text-ink-muted dark:text-sand-300">Complete archive directory</span>
-            </a>
-            <a href="terms.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
-              <span class="block text-sm font-medium">Terms of Service</span>
-              <span class="block text-xs text-ink-muted dark:text-sand-300">Booking charter &amp; escrow</span>
-            </a>
-            <a href="privacy.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
-              <span class="block text-sm font-medium">Privacy Policy</span>
-              <span class="block text-xs text-ink-muted dark:text-sand-300">Data care &amp; discretion</span>
-            </a>
-            <a href="maintenance.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
-              <span class="block text-sm font-medium">Maintenance</span>
-              <span class="block text-xs text-ink-muted dark:text-sand-300">Upcoming 2027 unveiling</span>
-            </a>
-            <a href="404.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
-              <span class="block text-sm font-medium">404 Wayfinding</span>
-              <span class="block text-xs text-ink-muted dark:text-sand-300">Interactive compass recovery</span>
-            </a>
-          </div>
-        </div>
       </nav>
 
       <!-- Utility Controls -->
@@ -167,7 +136,7 @@
   </header>
 
   <!-- MOBILE SLIDE-OVER DRAWER -->
-  <div id="mobile-drawer" aria-hidden="true" class="pointer-events-none opacity-0 fixed inset-0 z-[70] overflow-hidden transition-opacity duration-300 lg:hidden">
+  <div id="mobile-drawer" aria-hidden="true" inert class="pointer-events-none opacity-0 fixed inset-0 z-[70] overflow-hidden transition-opacity duration-300 lg:hidden">
     <div id="mobile-drawer-backdrop" class="opacity-0 absolute inset-0 bg-forest-950/65 backdrop-blur-sm transition-opacity duration-300"></div>
     <div data-drawer-panel class="translate-x-full rtl:-translate-x-full absolute inset-y-0 end-0 flex w-full max-w-sm flex-col overflow-y-auto border-s border-gold-400/20 bg-ivory p-6 shadow-2xl transition-transform duration-300 dark:bg-forest-950">
       <div class="flex items-center justify-between border-b border-forest-900/10 pb-5 dark:border-gold-400/15">
@@ -221,21 +190,7 @@
         </div>
 
         <a href="packages.html" class="block border-b border-forest-900/10 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] dark:border-gold-400/10">Pricing</a>
-        <a href="contact.html" class="block border-b border-forest-900/10 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] dark:border-gold-400/10">Contact</a>
-
-        <div class="pb-1">
-          <button type="button" data-mobile-group-btn="mob-more" aria-expanded="false" class="flex w-full items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.18em]">
-            <span>More Pages</span>
-            <svg data-chevron class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div id="mob-more" class="hidden mt-1 space-y-1 ps-3 text-sm">
-            <a href="sitemap.html" class="block py-1.5">Sitemap</a>
-            <a href="terms.html" class="block py-1.5">Terms of Service</a>
-            <a href="privacy.html" class="block py-1.5">Privacy Policy</a>
-            <a href="maintenance.html" class="block py-1.5">Maintenance</a>
-            <a href="404.html" class="block py-1.5">404 Wayfinding</a>
-          </div>
-        </div>
+        <a href="contact.html" class="block py-2.5 text-xs font-semibold uppercase tracking-[0.18em]">Contact</a>
       </nav>
 
       <div class="mt-6 space-y-3 border-t border-forest-900/10 pt-5 dark:border-gold-400/15">
@@ -581,19 +536,19 @@
     </section>
 
     <!-- SECTION 6: INTERACTIVE DESTINATION CURATION MATCHER -->
-    <section class="py-20 lg:py-28">
+    <section class="py-16 sm:py-20 lg:py-28">
       <div class="rr-container">
-        <div class="rr-card bg-forest-900 text-ivory p-8 sm:p-12 lg:p-16" data-reveal>
-          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <div id="dest-matcher-card" class="rr-card bg-forest-900 text-ivory p-6 sm:p-10 lg:p-16" data-reveal>
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div class="lg:col-span-6 space-y-4">
               <span class="rr-eyebrow !text-gold-300">Route Matcher</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-medium">Uncertain Which Horizon Calls Next?</h2>
-              <p class="text-sm sm:text-base text-sand-200/85">Select the atmosphere calling to you right now and receive an instant curatorial recommendation.</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ivory">Uncertain Which Horizon Calls Next?</h2>
+              <p class="text-sm sm:text-base text-sand-100">Select the atmosphere calling to you right now and receive an instant curatorial recommendation.</p>
             </div>
             <div class="lg:col-span-6 space-y-5">
               <form id="dest-matcher-form" class="flex flex-col sm:flex-row gap-3">
                 <label for="matcher-mood" class="sr-only">Choose travel atmosphere</label>
-                <select id="matcher-mood" name="mood" class="w-full rounded-full border border-gold-400/30 bg-forest-950 px-5 py-3.5 text-sm text-ivory outline-none focus:border-gold-400">
+                <select id="matcher-mood" name="mood" class="w-full rounded-full border border-gold-400/40 bg-forest-950 px-5 py-3.5 text-sm text-ivory outline-none focus:border-gold-400">
                   <option value="desert-heritage">Sunlit Sandstone, Kasbahs &amp; Desert Stars</option>
                   <option value="mountain-spiritual">Misty Peaks, Wooden Temples &amp; Walking Trails</option>
                   <option value="culinary-coastal">Heirloom Kitchens, Olive Groves &amp; Ancient Harbors</option>
@@ -601,10 +556,10 @@
                 <button type="submit" class="rr-btn-gold shrink-0">Match Me</button>
               </form>
 
-              <div id="dest-matcher-result" class="hidden rounded-2xl border border-gold-400/35 bg-forest-950/90 p-6 space-y-2">
+              <div id="dest-matcher-result" class="hidden rounded-2xl border border-gold-400/40 bg-forest-950 p-6 space-y-2">
                 <span class="text-[11px] font-semibold uppercase tracking-widest text-gold-300">Recommended Sanctuary</span>
                 <h3 data-match-title class="font-serif text-2xl font-medium text-ivory"></h3>
-                <p data-match-desc class="text-sm text-sand-200/85"></p>
+                <p data-match-desc class="text-sm text-sand-100"></p>
                 <a data-match-link href="itinerary.html" class="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 hover:text-ivory"><span>Inspect Full Route</span><svg class="h-3.5 w-3.5 shrink-0 rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>

@@ -652,9 +652,9 @@
         const imgWrap = modal.querySelector('[data-m-img-wrap]');
         if (imgWrap) {
           const im = document.createElement('img');
-          im.src = card.getAttribute('data-m-img') || '';
+          im.src = toAsset(card.getAttribute('data-m-img') || '');
           im.alt = card.getAttribute('data-m-name') || 'Resident Tour Guide';
-          im.className = 'h-full w-full object-cover';
+          im.className = 'h-full w-full object-cover object-top';
           imgWrap.replaceChildren(im);
         }
         modal.querySelector('[data-m-name]').textContent = card.getAttribute('data-m-name') || '';

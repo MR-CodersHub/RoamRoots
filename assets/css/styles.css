@@ -224,6 +224,13 @@ h1, h2, h3, h4, .font-editorial {
   transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.35s ease;
 }
 
+/* Preserve dark-surface contrast when .rr-card is paired with .bg-forest-900 */
+.rr-card.bg-forest-900 {
+  background-color: #11241C;
+  border-color: rgba(209, 176, 108, 0.28);
+  color: #FBF8F3;
+}
+
 .rr-card-sand {
   background-color: var(--rr-bg-sand);
   border: 1px solid var(--rr-border);
@@ -932,4 +939,103 @@ button[data-accordion-trigger] {
 
 button[data-process-step] {
   padding: clamp(0.85rem, 0.75rem + 0.45vw, 1.35rem);
+}
+
+/* Tour Guides Directory Filter & Modal Responsiveness */
+@media (max-width: 639px) {
+  #guide-lang-select {
+    width: 100% !important;
+  }
+
+  #guide-bio-modal [data-m-img-wrap] {
+    aspect-ratio: 4 / 3;
+    max-height: 15rem;
+  }
+}
+
+#guide-bio-modal [role="dialog"] {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+/* Route Matcher Contrast & Multi-Viewport Responsiveness */
+#dest-matcher-card {
+  padding: clamp(1.25rem, 0.85rem + 2vw, 3.75rem);
+}
+
+#dest-matcher-card > .grid > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#dest-matcher-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 0.5rem + 0.35vw, 0.875rem);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#matcher-mood {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  min-height: clamp(2.85rem, 2.6rem + 0.65vw, 3.25rem);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #091510;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E5CD96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 1rem 1rem;
+  color: #FBF8F3;
+  color-scheme: dark;
+  padding-block: clamp(0.65rem, 0.55rem + 0.25vw, 0.88rem);
+  padding-inline-start: clamp(1rem, 0.85rem + 0.45vw, 1.35rem);
+  padding-inline-end: 2.6rem;
+  font-size: clamp(0.8125rem, 0.78rem + 0.14vw, 0.9375rem);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[dir="rtl"] #matcher-mood {
+  background-position: left 1.1rem center;
+}
+
+#matcher-mood option {
+  background-color: #11241C;
+  color: #FBF8F3;
+}
+
+#dest-matcher-form button[type="submit"] {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1280px) {
+  #dest-matcher-form {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  #matcher-mood {
+    flex: 1 1 0%;
+    width: auto;
+  }
+
+  #dest-matcher-form button[type="submit"] {
+    width: auto;
+  }
+}
+
+#dest-matcher-result {
+  background-color: #091510;
+  border-color: rgba(209, 176, 108, 0.4);
+  padding: clamp(1rem, 0.85rem + 0.55vw, 1.5rem);
 }

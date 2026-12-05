@@ -169,21 +169,47 @@
       const closeBtn = document.getElementById('mobile-menu-close');
       if (!drawer || !openBtn) return;
 
+      const setInert = (value) => {
+        // Prevent focus inside a hidden drawer (fixes aria-hidden focus warning)
+        if ('inert' in drawer) drawer.inert = value;
+        if (value) drawer.setAttribute('inert', '');
+        else drawer.removeAttribute('inert');
+      };
+
       const setOpen = (isOpen) => {
-        drawer.setAttribute('aria-hidden', String(!isOpen));
-        openBtn.setAttribute('aria-expanded', String(isOpen));
         if (isOpen) {
+          setInert(false);
+          drawer.setAttribute('aria-hidden', 'false');
+          openBtn.setAttribute('aria-expanded', 'true');
           drawer.classList.remove('pointer-events-none', 'opacity-0');
           drawer.querySelector('[data-drawer-panel]')?.classList.remove('translate-x-full', 'rtl:-translate-x-full');
           backdrop?.classList.remove('opacity-0');
           document.body.style.overflow = 'hidden';
+          document.documentElement.style.overflow = 'hidden';
+          // Move focus into the drawer for accessibility
+          requestAnimationFrame(() => closeBtn?.focus({ preventScroll: true }));
         } else {
+          // Move focus out before hiding to avoid aria-hidden-on-focused-descendant
+          if (drawer.contains(document.activeElement)) {
+            openBtn.focus({ preventScroll: true });
+          }
+          drawer.setAttribute('aria-hidden', 'true');
+          openBtn.setAttribute('aria-expanded', 'false');
           drawer.querySelector('[data-drawer-panel]')?.classList.add('translate-x-full', 'rtl:-translate-x-full');
           backdrop?.classList.add('opacity-0');
           document.body.style.overflow = '';
-          setTimeout(() => drawer.classList.add('pointer-events-none', 'opacity-0'), 280);
+          document.documentElement.style.overflow = '';
+          setTimeout(() => {
+            drawer.classList.add('pointer-events-none', 'opacity-0');
+            setInert(true);
+          }, 280);
         }
       };
+
+      // Ensure closed state is inert on load
+      if (drawer.getAttribute('aria-hidden') !== 'false') {
+        setInert(true);
+      }
 
       openBtn.addEventListener('click', () => setOpen(true));
       closeBtn?.addEventListener('click', () => setOpen(false));
