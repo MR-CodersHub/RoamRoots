@@ -117,10 +117,10 @@
         </a>
 
         <!-- RTL Toggle -->
-        <button type="button" data-dir-toggle aria-pressed="false" aria-label="Toggle text direction LTR or RTL" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-900/15 text-[10px] font-bold uppercase tracking-[0.08em] text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-sand-100 dark:hover:border-gold-400"><span data-dir-label>RTL</span></button>
+        <button type="button" data-dir-toggle aria-pressed="false" aria-label="Toggle text direction LTR or RTL" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-forest-900/15 text-[10px] font-bold uppercase tracking-[0.08em] text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-sand-100 dark:hover:border-gold-400"><span data-dir-label>RTL</span></button>
 
         <!-- Theme Toggle -->
-        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch color theme" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-gold-300 dark:hover:border-gold-400">
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch color theme" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-gold-300 dark:hover:border-gold-400">
           <svg data-icon-sun class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg data-icon-moon class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -194,6 +194,11 @@
       </nav>
 
       <div class="mt-6 space-y-3 border-t border-forest-900/10 pt-5 dark:border-gold-400/15">
+        <a href="pages/booking.html" class="rr-btn-outline w-full">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Saved Shortlist</span>
+          <span data-wishlist-count class="hidden rounded-full bg-terracotta-500 px-1.5 py-0.5 text-[10px] text-ivory dark:bg-gold-400 dark:text-forest-950">0</span>
+        </a>
         <a href="pages/booking.html" class="rr-btn-primary w-full">Reserve a Journey</a>
       </div>
     </div>

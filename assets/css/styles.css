@@ -721,18 +721,20 @@ footer p.text-lg {
   height: clamp(2.15rem, 1.95rem + 0.5vw, 2.6rem);
 }
 
+#site-header [data-dir-toggle],
 #site-header [data-theme-toggle],
 #mobile-menu-open {
   width: clamp(2.15rem, 1.95rem + 0.5vw, 2.6rem);
+  padding-inline: 0;
+  flex-shrink: 0;
 }
 
-#site-header a[aria-label="Saved Experiences Shortlist"],
-#site-header [data-dir-toggle] {
+#site-header a[aria-label="Saved Experiences Shortlist"] {
   padding-inline: clamp(0.55rem, 0.42rem + 0.35vw, 0.875rem);
 }
 
 #site-header [data-dir-toggle] {
-  font-size: clamp(0.625rem, 0.58rem + 0.12vw, 0.75rem);
+  font-size: clamp(0.5625rem, 0.52rem + 0.14vw, 0.6875rem);
 }
 
 #site-header [data-wishlist-count] {
@@ -761,6 +763,12 @@ footer p.text-lg {
   padding-inline: clamp(0.95rem, 0.7rem + 0.55vw, 1.45rem) !important;
   font-size: clamp(0.6875rem, 0.58rem + 0.18vw, 0.8rem);
   letter-spacing: clamp(0.11em, 0.09em + 0.05vw, 0.16em);
+}
+
+@media (max-width: 768px) {
+  #site-header .rr-btn-primary {
+    display: none;
+  }
 }
 
 /* Mobile & Tablet Slide-Over Drawer (320px -> 1023px) */
@@ -799,7 +807,8 @@ footer p.text-lg {
   padding-block: clamp(0.35rem, 0.28rem + 0.2vw, 0.52rem);
 }
 
-#mobile-drawer .rr-btn-primary {
+#mobile-drawer .rr-btn-primary,
+#mobile-drawer .rr-btn-outline {
   font-size: clamp(0.7rem, 0.66rem + 0.16vw, 0.82rem);
 }
 
