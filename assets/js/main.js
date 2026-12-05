@@ -8,7 +8,6 @@
   const STORAGE_THEME = 'rr-theme';
   const STORAGE_DIR = 'rr-dir';
   const STORAGE_WISHLIST = 'rr-wishlist';
-  const STORAGE_USER = 'rr-patron';
 
   const RoamRoots = {
     init() {
@@ -370,19 +369,6 @@
       this._toastTimer = setTimeout(() => {
         box.classList.remove('is-visible');
       }, 3400);
-    },
-
-    getPatron() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_USER) || 'null');
-      } catch {
-        return null;
-      }
-    },
-
-    setPatron(user) {
-      if (user) localStorage.setItem(STORAGE_USER, JSON.stringify(user));
-      else localStorage.removeItem(STORAGE_USER);
     }
   };
 

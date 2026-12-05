@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  const inPagesDir = window.location.pathname.replace(/\\/g, '/').includes('/pages/');
+  const toPage = (name) => (inPagesDir ? name : `pages/${name}`);
+
   document.addEventListener('DOMContentLoaded', () => {
     initHeroSearch();
     initTabGroups();
@@ -22,9 +25,10 @@
     initItineraryPage();
     initBookingPage();
     initContactForm();
-    initLoginPortal();
     init404Finder();
     initComingSoonCountdown();
+    initSitemapFilter();
+    initPrivacyReset();
   });
 
   function initHeroSearch() {
@@ -39,7 +43,7 @@
       if (dest) params.set('q', dest);
       if (style) params.set('vibe', style);
       if (season) params.set('season', season);
-      window.location.href = `destinations.html${params.toString() ? '?' + params.toString() : ''}`;
+      window.location.href = `${toPage('destinations.html')}${params.toString() ? '?' + params.toString() : ''}`;
     });
   }
 
@@ -235,7 +239,7 @@
       }
       const bookLink = document.getElementById('sd-book-link');
       if (bookLink) {
-        bookLink.href = `booking.html?service=${encodeURIComponent(data.title)}`;
+        bookLink.href = `${toPage('booking.html')}?service=${encodeURIComponent(data.title)}`;
       }
     };
 
@@ -466,17 +470,17 @@
       'desert-heritage': {
         title: 'Marrakech, Draa Kasbahs & AlUla',
         desc: 'Earthen citadels, cedar carving guilds, and stargazing across rose sandstone canyons.',
-        link: 'itinerary.html?route=atlas-sahara'
+        link: toPage('itinerary.html') + '?route=atlas-sahara'
       },
       'mountain-spiritual': {
         title: 'Kyoto, Nakasendo & Sacred Valley',
         desc: 'Ancient stone pilgrimage trails, cedar ryokans, and contemplative mountain monasteries.',
-        link: 'itinerary.html?route=kyoto-nakasendo'
+        link: toPage('itinerary.html') + '?route=kyoto-nakasendo'
       },
       'culinary-coastal': {
         title: 'Oaxaca, Sicily & Valletta',
         desc: 'Heirloom harvest tables, ancestral olive mills, and sunlit Mediterranean limestone ports.',
-        link: 'packages.html'
+        link: toPage('packages.html')
       }
     };
 
@@ -636,7 +640,7 @@
         modal.querySelector('[data-m-years]').textContent = card.getAttribute('data-m-years') || '';
         modal.querySelector('[data-m-bio]').textContent = card.getAttribute('data-m-bio') || '';
         modal.querySelector('[data-m-credits]').textContent = card.getAttribute('data-m-credits') || '';
-        modal.querySelector('[data-m-book]').setAttribute('href', `booking.html?guide=${encodeURIComponent(card.getAttribute('data-m-name') || '')}`);
+        modal.querySelector('[data-m-book]').setAttribute('href', `${toPage('booking.html')}?guide=${encodeURIComponent(card.getAttribute('data-m-name') || '')}`);
 
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -739,7 +743,7 @@
       const heroImg = document.getElementById('it-hero-img');
       if (heroImg) heroImg.src = data.hero;
       const ctaBtn = document.getElementById('it-book-cta');
-      if (ctaBtn) ctaBtn.href = `booking.html?package=${encodeURIComponent(data.packageName)}`;
+      if (ctaBtn) ctaBtn.href = `${toPage('booking.html')}?package=${encodeURIComponent(data.packageName)}`;
 
       if (daysList) {
         daysList.innerHTML = '';
@@ -926,71 +930,6 @@
     });
   }
 
-  function initLoginPortal() {
-    const root = document.getElementById('auth-portal');
-    if (!root) return;
-
-    const tabs = root.querySelectorAll('[data-auth-tab]');
-    const loginPanel = document.getElementById('auth-login-panel');
-    const regPanel = document.getElementById('auth-register-panel');
-    const successPanel = document.getElementById('auth-success-panel');
-    const welcomeName = document.getElementById('auth-welcome-name');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const mode = tab.getAttribute('data-auth-tab');
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        successPanel?.classList.add('hidden');
-        loginPanel?.classList.toggle('hidden', mode !== 'login');
-        regPanel?.classList.toggle('hidden', mode !== 'register');
-      });
-    });
-
-    root.querySelectorAll('[data-toggle-password]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = btn.closest('.relative')?.querySelector('input');
-        if (!input) return;
-        const isPass = input.type === 'password';
-        input.type = isPass ? 'text' : 'password';
-        btn.textContent = isPass ? 'Hide' : 'Show';
-      });
-    });
-
-    const completeAuth = (name, email) => {
-      window.RoamRoots?.setPatron({ name, email });
-      if (welcomeName) welcomeName.textContent = name;
-      loginPanel?.classList.add('hidden');
-      regPanel?.classList.add('hidden');
-      successPanel?.classList.remove('hidden');
-      window.RoamRoots?.toast(`Welcome back to the Atelier, ${name}`);
-    };
-
-    document.getElementById('login-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = (e.target.querySelector('[name="email"]')?.value || '').trim();
-      const nameGuess = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) || 'Patron';
-      completeAuth(nameGuess, email);
-    });
-
-    document.getElementById('register-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = (e.target.querySelector('[name="fullname"]')?.value || '').trim() || 'New Patron';
-      const email = (e.target.querySelector('[name="email"]')?.value || '').trim();
-      completeAuth(name, email);
-    });
-
-    document.getElementById('auth-signout-btn')?.addEventListener('click', () => {
-      window.RoamRoots?.setPatron(null);
-      successPanel?.classList.add('hidden');
-      loginPanel?.classList.remove('hidden');
-      window.RoamRoots?.toast('Signed out cleanly');
-    });
-  }
-
   function init404Finder() {
     const input = document.getElementById('e404-search-input');
     const list = document.getElementById('e404-route-list');
@@ -1029,5 +968,84 @@
 
     tick();
     setInterval(tick, 1000);
+  }
+
+  function initSitemapFilter() {
+    const grid = document.getElementById('sm-directory-grid');
+    if (!grid) return;
+
+    const searchInput = document.getElementById('sm-search');
+    const pills = document.querySelectorAll('[data-sm-cat]');
+    const countEl = document.getElementById('sm-count');
+    let activeCat = 'all';
+
+    const applyFilter = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visibleItems = 0;
+
+      grid.querySelectorAll('[data-sm-group]').forEach((group) => {
+        const groupCat = group.getAttribute('data-sm-cat-group') || '';
+        const catMatch = activeCat === 'all' || groupCat === activeCat;
+        let groupVisible = 0;
+
+        group.querySelectorAll('[data-sm-item]').forEach((item) => {
+          const textMatch = !q || item.textContent.toLowerCase().includes(q);
+          const show = catMatch && textMatch;
+          item.classList.toggle('hidden', !show);
+          if (show) {
+            groupVisible++;
+            visibleItems++;
+          }
+        });
+
+        group.classList.toggle('hidden', groupVisible === 0);
+      });
+
+      if (countEl) countEl.textContent = String(visibleItems);
+    };
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-sm-cat') || 'all';
+        pills.forEach((p) => {
+          const active = p === btn;
+          p.classList.toggle('is-active', active);
+          p.setAttribute('aria-pressed', String(active));
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilter);
+    applyFilter();
+  }
+
+  function initPrivacyReset() {
+    const btn = document.getElementById('pr-clear-storage');
+    if (!btn) return;
+
+    const syncStatus = () => {
+      const themeEl = document.getElementById('pr-theme-val');
+      const dirEl = document.getElementById('pr-dir-val');
+      const wishEl = document.getElementById('pr-wishlist-len');
+      if (themeEl) themeEl.textContent = localStorage.getItem('rr-theme') || 'light';
+      if (dirEl) dirEl.textContent = (localStorage.getItem('rr-dir') || 'ltr').toUpperCase();
+      if (wishEl) {
+        const list = window.RoamRoots?.getWishlist?.() || [];
+        wishEl.textContent = `${list.length} saved`;
+      }
+    };
+
+    syncStatus();
+    btn.addEventListener('click', () => {
+      localStorage.removeItem('rr-wishlist');
+      localStorage.removeItem('rr-theme');
+      localStorage.removeItem('rr-dir');
+      window.RoamRoots?.applyTheme?.('light', false);
+      window.RoamRoots?.applyDirection?.('ltr', false);
+      window.RoamRoots?.syncWishlistUI?.();
+      syncStatus();
+      window.RoamRoots?.toast('Saved browser preferences and shortlist cleared.');
+    });
   }
 })();
