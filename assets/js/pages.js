@@ -7,6 +7,7 @@
 
   const inPagesDir = window.location.pathname.replace(/\\/g, '/').includes('/pages/');
   const toPage = (name) => (inPagesDir ? name : `pages/${name}`);
+  const toAsset = (rel) => (inPagesDir ? rel.replace(/^\.\//, '../') : rel);
 
   document.addEventListener('DOMContentLoaded', () => {
     initHeroSearch();
@@ -234,7 +235,7 @@
       set('sd-narrative-2', data.narrative2);
       const heroImg = document.getElementById('sd-hero-img');
       if (heroImg) {
-        heroImg.src = data.heroImg;
+        heroImg.src = toAsset(data.heroImg);
         heroImg.alt = data.heroAlt;
       }
       const bookLink = document.getElementById('sd-book-link');
@@ -292,10 +293,32 @@
 
     const copyBtn = document.getElementById('bd-copy-link');
     copyBtn?.addEventListener('click', () => {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({
+          title: document.getElementById('bd-title')?.textContent || document.title,
+          url: shareUrl
+        }).catch(() => {});
+        return;
       }
-      window.RoamRoots?.toast('Article link copied to clipboard');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          window.RoamRoots?.toast('Article link copied to clipboard');
+        }).catch(() => {});
+        return;
+      }
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = shareUrl;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        window.RoamRoots?.toast('Article link copied to clipboard');
+      } catch {}
     });
 
     const articles = {
@@ -367,7 +390,7 @@
       set('bd-meta', a.meta);
       set('bd-deck', a.deck);
       const img = document.getElementById('bd-lead-img');
-      if (img) { img.src = a.img; img.alt = a.alt; }
+      if (img) { img.src = toAsset(a.img); img.alt = a.alt; }
     }
 
     const commentForm = document.getElementById('bd-comment-form');
@@ -741,7 +764,7 @@
       set('it-elevation', data.elevation);
       set('it-season', data.season);
       const heroImg = document.getElementById('it-hero-img');
-      if (heroImg) heroImg.src = data.hero;
+      if (heroImg) heroImg.src = toAsset(data.hero);
       const ctaBtn = document.getElementById('it-book-cta');
       if (ctaBtn) ctaBtn.href = `${toPage('booking.html')}?package=${encodeURIComponent(data.packageName)}`;
 
@@ -916,11 +939,38 @@
     const confirm = document.getElementById('contact-confirmation');
     if (!form) return;
 
+    const deskEmails = {
+      'London Global Salon': 'london@roamroots.travel',
+      'Marrakech & Mediterranean Desk': 'atlas@roamroots.travel',
+      'Kyoto & East Asia Desk': 'kyoto@roamroots.travel',
+      'Cusco & Americas Desk': 'andes@roamroots.travel',
+      'Press & Academic Partnerships': 'press@roamroots.travel'
+    };
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const desk = document.getElementById('ct-desk')?.value || 'London Global Salon';
+      const channel = document.getElementById('ct-channel')?.value || 'Email Monograph';
+      const name = document.getElementById('ct-name')?.value?.trim() || 'Guest';
+      const email = document.getElementById('ct-email')?.value?.trim() || '';
+      const msg = document.getElementById('ct-msg')?.value?.trim() || '';
+
+      const confirmMsg = document.getElementById('contact-confirm-msg');
+      if (confirmMsg) {
+        confirmMsg.textContent = `Thank you, ${name}. Your note for our ${desk} (${channel}) is queued—our curator will respond within twelve business hours.`;
+      }
+
+      const mailtoFallback = document.getElementById('contact-mailto-fallback');
+      if (mailtoFallback) {
+        const destEmail = deskEmails[desk] || 'hello@roamroots.travel';
+        const subject = encodeURIComponent(`RoamRoots Enquiry — ${desk}`);
+        const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nPreferred Channel: ${channel}\n\n${msg}`);
+        mailtoFallback.href = `mailto:${destEmail}?subject=${subject}&body=${body}`;
+      }
+
       form.classList.add('hidden');
       confirm?.classList.remove('hidden');
-      window.RoamRoots?.toast('Message delivered to your regional RoamRoots Salon.');
+      window.RoamRoots?.toast(`Message prepared for ${desk}.`);
     });
 
     document.getElementById('contact-reset-btn')?.addEventListener('click', () => {
