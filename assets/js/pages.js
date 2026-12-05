@@ -884,10 +884,59 @@
     if (depInput) depInput.min = today;
     if (retInput) retInput.min = today;
 
-    const saved = window.RoamRoots?.getWishlist() || [];
-    if (wishlistSlot && saved.length) {
-      wishlistSlot.innerHTML = `<p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-500 dark:text-gold-400 mb-2">Included from Your Shortlist:</p><div class="flex flex-wrap gap-2">${saved.map((item) => `<span class="rounded-full border border-gold-500/35 bg-sand-100 px-3 py-1 text-xs font-medium text-forest-900 dark:bg-forest-900 dark:text-sand-100">${item}</span>`).join('')}</div>`;
+    const renderSavedShortlist = () => {
+      if (!wishlistSlot) return;
+      const saved = window.RoamRoots?.getWishlist() || [];
+      wishlistSlot.replaceChildren();
+      if (!saved.length) {
+        if (window.location.hash === '#bk-saved-experiences') {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-ink-muted dark:text-sand-200';
+          note.textContent = 'No saved shortlist items yet — explore our curated experiences to save favorites here.';
+          wishlistSlot.appendChild(note);
+          wishlistSlot.classList.remove('hidden');
+        } else {
+          wishlistSlot.classList.add('hidden');
+        }
+        return;
+      }
+
+      const heading = document.createElement('p');
+      heading.className = 'text-xs font-semibold uppercase tracking-[0.16em] text-terracotta-500 dark:text-gold-400 mb-2';
+      heading.textContent = 'Included from Your Shortlist:';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-wrap gap-2';
+      saved.forEach((item) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-sand-100 px-3 py-1 text-xs font-medium text-forest-900 dark:bg-forest-900 dark:text-sand-100';
+
+        const label = document.createElement('span');
+        label.textContent = item;
+
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.setAttribute('aria-label', `Remove ${item} from shortlist`);
+        rmBtn.className = 'inline-flex items-center justify-center opacity-70 transition-opacity';
+        rmBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        rmBtn.addEventListener('click', () => {
+          const next = (window.RoamRoots?.getWishlist() || []).filter((x) => x !== item);
+          window.RoamRoots?.saveWishlist(next);
+          window.RoamRoots?.toast(`Removed "${item}" from shortlist`);
+        });
+
+        chip.append(label, rmBtn);
+        wrap.appendChild(chip);
+      });
+
+      wishlistSlot.append(heading, wrap);
       wishlistSlot.classList.remove('hidden');
+    };
+
+    renderSavedShortlist();
+    window.addEventListener('rr:wishlist-change', renderSavedShortlist);
+    if (window.location.hash === '#bk-saved-experiences' && wishlistSlot) {
+      requestAnimationFrame(() => wishlistSlot.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     }
 
     const updateSummary = () => {

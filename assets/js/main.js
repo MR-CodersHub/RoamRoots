@@ -211,6 +211,12 @@
         setInert(true);
       }
 
+      this._closeDrawer = () => {
+        if (drawer.getAttribute('aria-hidden') === 'false') {
+          setOpen(false);
+        }
+      };
+
       openBtn.addEventListener('click', () => setOpen(true));
       closeBtn?.addEventListener('click', () => setOpen(false));
       backdrop?.addEventListener('click', () => setOpen(false));
@@ -316,6 +322,19 @@
     initWishlist() {
       this.syncWishlistUI();
       document.addEventListener('click', (e) => {
+        const shortlistTrigger = e.target.closest('a[href]');
+        if (shortlistTrigger && !shortlistTrigger.closest('#rr-shortlist-modal')) {
+          const isHeaderBookmark = shortlistTrigger.getAttribute('aria-label') === 'Saved Experiences Shortlist';
+          const isDrawerShortlist = Boolean(shortlistTrigger.closest('#mobile-drawer') && shortlistTrigger.querySelector('[data-wishlist-count]'));
+          const isHeroShortlist = Boolean(shortlistTrigger.closest('main') && (shortlistTrigger.textContent || '').trim().toLowerCase() === 'review shortlist');
+          if (isHeaderBookmark || isDrawerShortlist || isHeroShortlist) {
+            e.preventDefault();
+            this._closeDrawer?.();
+            this.openShortlistModal(shortlistTrigger);
+            return;
+          }
+        }
+
         const btn = e.target.closest('[data-wishlist-btn]');
         if (!btn) return;
         e.preventDefault();
@@ -334,6 +353,181 @@
       });
     },
 
+    getShortlistModal() {
+      let modal = document.getElementById('rr-shortlist-modal');
+      if (modal) return modal;
+
+      modal = document.createElement('div');
+      modal.id = 'rr-shortlist-modal';
+      modal.className = 'rr-shortlist-modal';
+      modal.setAttribute('hidden', '');
+
+      const backdrop = document.createElement('div');
+      backdrop.className = 'rr-shortlist-backdrop';
+      backdrop.setAttribute('data-shortlist-close', '');
+
+      const dialog = document.createElement('div');
+      dialog.className = 'rr-shortlist-dialog';
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', 'rr-shortlist-title');
+
+      const header = document.createElement('div');
+      header.className = 'rr-shortlist-header';
+
+      const titleWrap = document.createElement('div');
+      const eyebrow = document.createElement('span');
+      eyebrow.className = 'rr-eyebrow';
+      eyebrow.textContent = 'Curated Collection';
+      const title = document.createElement('h2');
+      title.id = 'rr-shortlist-title';
+      title.className = 'mt-1 font-serif text-2xl font-medium';
+      title.textContent = 'Your Saved Shortlist';
+      titleWrap.append(eyebrow, title);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.id = 'rr-shortlist-close';
+      closeBtn.className = 'rr-shortlist-close';
+      closeBtn.setAttribute('aria-label', 'Close saved shortlist');
+      closeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+      header.append(titleWrap, closeBtn);
+
+      const body = document.createElement('div');
+      body.id = 'rr-shortlist-body';
+
+      dialog.append(header, body);
+      modal.append(backdrop, dialog);
+      document.body.appendChild(modal);
+
+      backdrop.addEventListener('click', () => this.closeShortlistModal());
+      closeBtn.addEventListener('click', () => this.closeShortlistModal());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+          this.closeShortlistModal();
+        }
+      });
+
+      return modal;
+    },
+
+    renderShortlistModal() {
+      const modal = document.getElementById('rr-shortlist-modal');
+      const body = document.getElementById('rr-shortlist-body');
+      if (!modal || !body) return;
+
+      const list = this.getWishlist();
+      const inPages = window.location.pathname.replace(/\\/g, '/').includes('/pages/');
+      const toPage = (name) => (inPages ? name : `pages/${name}`);
+      body.replaceChildren();
+
+      if (!list.length) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'py-5 text-sm leading-relaxed';
+        emptyMsg.style.color = 'var(--rr-text-muted)';
+        emptyMsg.textContent = 'Your shortlist is currently empty. Save cultural walks, workshops, and private table experiences to review them here or include them in an enquiry.';
+
+        const actions = document.createElement('div');
+        actions.className = 'rr-shortlist-actions';
+
+        const browseBtn = document.createElement('a');
+        browseBtn.href = toPage('experiences.html');
+        browseBtn.className = 'rr-btn-primary w-full';
+        browseBtn.textContent = 'Explore Experiences';
+        browseBtn.addEventListener('click', (e) => {
+          const catalog = document.getElementById('exp-catalog');
+          if (catalog) {
+            e.preventDefault();
+            this.closeShortlistModal();
+            catalog.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        actions.appendChild(browseBtn);
+        body.append(emptyMsg, actions);
+        return;
+      }
+
+      const ul = document.createElement('ul');
+      ul.className = 'rr-shortlist-list';
+
+      list.forEach((itemTitle) => {
+        const li = document.createElement('li');
+        li.className = 'rr-shortlist-item';
+
+        const span = document.createElement('span');
+        span.className = 'rr-shortlist-item-title';
+        span.textContent = itemTitle;
+
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'rr-shortlist-remove';
+        rmBtn.setAttribute('aria-label', `Remove ${itemTitle} from shortlist`);
+        rmBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+        rmBtn.addEventListener('click', () => {
+          const next = this.getWishlist().filter((x) => x !== itemTitle);
+          this.saveWishlist(next);
+          this.toast(`Removed "${itemTitle}" from shortlist`);
+        });
+
+        li.append(span, rmBtn);
+        ul.appendChild(li);
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'rr-shortlist-actions';
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'rr-btn-outline';
+      clearBtn.textContent = 'Clear All';
+      clearBtn.addEventListener('click', () => {
+        this.saveWishlist([]);
+        this.toast('Cleared all items from your shortlist');
+      });
+
+      const bookLink = document.createElement('a');
+      bookLink.href = `${toPage('booking.html')}#bk-saved-experiences`;
+      bookLink.className = 'rr-btn-primary';
+      bookLink.textContent = `Commission (${list.length})`;
+      bookLink.addEventListener('click', (e) => {
+        const bookingSlot = document.getElementById('bk-saved-experiences');
+        if (bookingSlot) {
+          e.preventDefault();
+          this.closeShortlistModal();
+          bookingSlot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      actions.append(clearBtn, bookLink);
+      body.append(ul, actions);
+    },
+
+    openShortlistModal(triggerEl) {
+      this._shortlistTrigger = triggerEl || document.activeElement;
+      const modal = this.getShortlistModal();
+      this.renderShortlistModal();
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => document.getElementById('rr-shortlist-close')?.focus({ preventScroll: true }));
+    },
+
+    closeShortlistModal() {
+      const modal = document.getElementById('rr-shortlist-modal');
+      if (!modal || modal.hasAttribute('hidden')) return;
+      modal.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      const target = this._shortlistTrigger && !this._shortlistTrigger.closest('#mobile-drawer')
+        ? this._shortlistTrigger
+        : document.getElementById('mobile-menu-open');
+      if (target && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+    },
+
     syncWishlistUI() {
       const list = this.getWishlist();
       document.querySelectorAll('[data-wishlist-count]').forEach((el) => {
@@ -348,6 +542,11 @@
         const label = btn.querySelector('[data-wishlist-label]');
         if (label) label.textContent = active ? 'Saved in Shortlist' : 'Add to Shortlist';
       });
+      const modal = document.getElementById('rr-shortlist-modal');
+      if (modal && !modal.hasAttribute('hidden')) {
+        this.renderShortlistModal();
+      }
+      window.dispatchEvent(new CustomEvent('rr:wishlist-change'));
     },
 
     initNewsletterForms() {
