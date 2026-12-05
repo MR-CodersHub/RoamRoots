@@ -344,10 +344,23 @@
 
     highlightActiveNav() {
       const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-      document.querySelectorAll('header a[href], #mobile-drawer a[href]').forEach((a) => {
-        const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0].toLowerCase();
-        if (href && href === file) {
+      document.querySelectorAll('header nav[aria-label="Primary navigation"] a[href], #mobile-drawer nav a[href]').forEach((a) => {
+        const hrefFile = (a.getAttribute('href') || '').split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+        if (hrefFile && hrefFile === file) {
           a.classList.add('text-terracotta-500', 'dark:text-gold-300', 'font-semibold');
+          const dropdownTrigger = a.closest('[data-dropdown]')?.querySelector('[data-dropdown-trigger]');
+          if (dropdownTrigger) {
+            dropdownTrigger.classList.add('text-terracotta-500', 'dark:text-gold-300');
+          }
+          const mobGroup = a.closest('#mobile-drawer nav div[id]');
+          if (mobGroup && mobGroup.id) {
+            mobGroup.classList.remove('hidden');
+            const mobBtn = document.querySelector(`[data-mobile-group-btn="${mobGroup.id}"]`);
+            if (mobBtn) {
+              mobBtn.setAttribute('aria-expanded', 'true');
+              mobBtn.querySelector('[data-chevron]')?.classList.add('rotate-180');
+            }
+          }
         }
       });
     },
