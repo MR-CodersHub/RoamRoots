@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations – Domestic &amp; International Heritage Atlas | RoamRoots – Cultural Travel &amp; Heritage Experiences</title>
+  <meta name="description" content="Explore domestic heritage circuits and international cultural sanctuaries curated by RoamRoots with season, region, and landscape filters.">
+  <meta name="theme-color" content="#11241C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%2311241C'/%3E%3Cpath d='M20 7L23.5 16.5L33 20L23.5 23.5L20 33L16.5 23.5L7 20L16.5 16.5L20 7Z' stroke='%23D1B06C' stroke-width='1.8' fill='none'/%3E%3Ccircle cx='20' cy='20' r='2.4' fill='%23D1B06C'/%3E%3C/svg%3E">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('rr-theme');
+        var d = localStorage.getItem('rr-dir') || 'ltr';
+        if (t === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        document.documentElement.setAttribute('dir', d);
+        document.documentElement.setAttribute('lang', d === 'rtl' ? 'ar' : 'en');
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="bg-ivory text-ink dark:bg-forest-950 dark:text-ivory selection:bg-gold-500 selection:text-forest-950">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-full focus:bg-forest-900 focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-ivory">Skip to main content</a>
+
+  <!-- STICKY EDITORIAL NAVBAR -->
+  <header id="site-header" class="sticky top-0 z-50 border-b border-forest-900/10 bg-ivory/90 backdrop-blur-md transition-all duration-300 dark:border-gold-400/15 dark:bg-forest-950/90">
+    <div class="rr-container flex h-20 items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0 group focus-visible:outline-none">
+        
+  <svg class="h-9 w-9 shrink-0 text-terracotta-500 dark:text-gold-400" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.5"/>
+    <path d="M20 5V35M5 20H35" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <path d="M20 8L23.5 16.5L32 20L23.5 23.5L20 32L16.5 23.5L8 20L16.5 16.5L20 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </svg>
+
+        <div class="leading-tight">
+          <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-forest-900 dark:text-ivory">RoamRoots</span>
+          <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.24em] text-terracotta-500 dark:text-gold-400">Heritage &amp; Culture</span>
+        </div>
+      </a>
+
+      <!-- Desktop Primary Nav -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-7" aria-label="Primary navigation">
+        <!-- Home Dropdown -->
+        <div class="relative" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-expanded="false" class="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">
+            <span>Home</span>
+            <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-dropdown-menu class="pointer-events-none opacity-0 translate-y-2 absolute start-0 top-full mt-2 w-64 rounded-2xl border border-forest-900/12 bg-ivory p-2.5 shadow-2xl transition-all duration-200 dark:border-gold-400/20 dark:bg-forest-900">
+            <a href="index.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Home 1 · General Travel</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Global signatures &amp; stories</span>
+            </a>
+            <a href="home-2.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Home 2 · Niche Heritage</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Immersion, trails &amp; hidden sites</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Journeys Dropdown -->
+        <div class="relative" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-expanded="false" class="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">
+            <span>Journeys</span>
+            <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-dropdown-menu class="pointer-events-none opacity-0 translate-y-2 absolute start-0 top-full mt-2 w-64 rounded-2xl border border-forest-900/12 bg-ivory p-2.5 shadow-2xl transition-all duration-200 dark:border-gold-400/20 dark:bg-forest-900">
+            <a href="destinations.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Destinations</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Domestic &amp; world heritage atlas</span>
+            </a>
+            <a href="experiences.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Experiences</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Walks, crafts, food &amp; treks</span>
+            </a>
+            <a href="packages.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Travel Packages</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">All-inclusive curated editions</span>
+            </a>
+            <a href="itinerary.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Sample Itineraries</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Day-wise cultural blueprints</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Atelier Dropdown -->
+        <div class="relative" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-expanded="false" class="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">
+            <span>Atelier</span>
+            <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-dropdown-menu class="pointer-events-none opacity-0 translate-y-2 absolute start-0 top-full mt-2 w-64 rounded-2xl border border-forest-900/12 bg-ivory p-2.5 shadow-2xl transition-all duration-200 dark:border-gold-400/20 dark:bg-forest-900">
+            <a href="about.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">About RoamRoots</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Heritage ethos &amp; curators</span>
+            </a>
+            <a href="services.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Our Services</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Bespoke tours &amp; planning</span>
+            </a>
+            <a href="service-details.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Service Details</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Inclusions &amp; commissioning</span>
+            </a>
+            <a href="tour-guides.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Tour Guides</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Resident scholars &amp; elders</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Journal Dropdown -->
+        <div class="relative" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-expanded="false" class="inline-flex items-center gap-1.5 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">
+            <span>Journal</span>
+            <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-dropdown-menu class="pointer-events-none opacity-0 translate-y-2 absolute start-0 top-full mt-2 w-64 rounded-2xl border border-forest-900/12 bg-ivory p-2.5 shadow-2xl transition-all duration-200 dark:border-gold-400/20 dark:bg-forest-900">
+            <a href="blog.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Editorial Journal</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Cultural essays &amp; dispatches</span>
+            </a>
+            <a href="blog-details.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">Featured Story</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Longform field monographs</span>
+            </a>
+            <a href="coming-soon.html" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-sand-100 dark:hover:bg-forest-800">
+              <span class="block text-sm font-medium">2027 Collection</span>
+              <span class="block text-xs text-ink-muted dark:text-sand-300">Upcoming Silk &amp; Stone unveiling</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="contact.html" class="py-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-terracotta-500 dark:text-sand-100 dark:hover:text-gold-300">Contact</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <a href="booking.html" aria-label="Saved Experiences Shortlist" class="relative hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full border border-forest-900/15 px-3 text-xs font-semibold text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-sand-100">
+          <svg class="h-4 w-4 text-terracotta-500 dark:text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span data-wishlist-count class="hidden rounded-full bg-terracotta-500 px-1.5 py-0.5 text-[10px] text-ivory dark:bg-gold-400 dark:text-forest-950">0</span>
+        </a>
+
+        <!-- RTL Toggle -->
+        <button type="button" data-dir-toggle aria-pressed="false" aria-label="Toggle text direction LTR or RTL" class="inline-flex h-10 items-center gap-1.5 rounded-full border border-forest-900/15 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-sand-100 dark:hover:border-gold-400">
+          <svg class="h-3.5 w-3.5 text-terracotta-500 dark:text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-dir-label>RTL</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Switch color theme" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-gold-300 dark:hover:border-gold-400">
+          <svg data-icon-sun class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg data-icon-moon class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a href="login.html" class="hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full border border-forest-900/15 px-3.5 text-xs font-semibold text-forest-900 transition-colors hover:border-terracotta-500 dark:border-gold-400/25 dark:text-sand-100">
+          <span>Sign In</span>
+        </a>
+
+        <a href="booking.html" class="hidden md:inline-flex rr-btn-primary !py-2.5 !px-5">Reserve</a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-open" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 lg:hidden dark:border-gold-400/25 dark:text-ivory">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OVER DRAWER -->
+  <div id="mobile-drawer" aria-hidden="true" class="pointer-events-none opacity-0 fixed inset-0 z-[70] overflow-hidden transition-opacity duration-300 lg:hidden">
+    <div id="mobile-drawer-backdrop" class="opacity-0 absolute inset-0 bg-forest-950/65 backdrop-blur-sm transition-opacity duration-300"></div>
+    <div data-drawer-panel class="translate-x-full rtl:-translate-x-full absolute inset-y-0 end-0 flex w-full max-w-sm flex-col overflow-y-auto border-s border-gold-400/20 bg-ivory p-6 shadow-2xl transition-transform duration-300 dark:bg-forest-950">
+      <div class="flex items-center justify-between border-b border-forest-900/10 pb-5 dark:border-gold-400/15">
+        <a href="index.html" class="flex items-center gap-2.5">
+          
+  <svg class="h-9 w-9 shrink-0 text-terracotta-500 dark:text-gold-400" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.5"/>
+    <path d="M20 5V35M5 20H35" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <path d="M20 8L23.5 16.5L32 20L23.5 23.5L20 32L16.5 23.5L8 20L16.5 16.5L20 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </svg>
+
+          <span class="font-serif text-xl font-semibold">RoamRoots</span>
+        </a>
+        <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-forest-900/15 dark:border-gold-400/25">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="mt-6 flex-1 space-y-3" aria-label="Mobile navigation">
+        <div class="border-b border-forest-900/10 pb-3 dark:border-gold-400/10">
+          <button type="button" data-mobile-group-btn="mob-home" aria-expanded="true" class="flex w-full items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.18em]">
+            <span>Home Editions</span>
+            <svg data-chevron class="h-4 w-4 rotate-180 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="mob-home" class="mt-1 space-y-1 ps-3 text-sm">
+            <a href="index.html" class="block py-1.5">Home 1 · General Travel</a>
+            <a href="home-2.html" class="block py-1.5">Home 2 · Niche-Specific Travel</a>
+          </div>
+        </div>
+
+        <div class="border-b border-forest-900/10 pb-3 dark:border-gold-400/10">
+          <button type="button" data-mobile-group-btn="mob-journeys" aria-expanded="false" class="flex w-full items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.18em]">
+            <span>Journeys &amp; Routes</span>
+            <svg data-chevron class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="mob-journeys" class="hidden mt-1 space-y-1 ps-3 text-sm">
+            <a href="destinations.html" class="block py-1.5">Destinations</a>
+            <a href="experiences.html" class="block py-1.5">Experiences</a>
+            <a href="packages.html" class="block py-1.5">Travel Packages</a>
+            <a href="itinerary.html" class="block py-1.5">Sample Itineraries</a>
+          </div>
+        </div>
+
+        <div class="border-b border-forest-900/10 pb-3 dark:border-gold-400/10">
+          <button type="button" data-mobile-group-btn="mob-atelier" aria-expanded="false" class="flex w-full items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.18em]">
+            <span>Atelier &amp; Guides</span>
+            <svg data-chevron class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="mob-atelier" class="hidden mt-1 space-y-1 ps-3 text-sm">
+            <a href="about.html" class="block py-1.5">About Us</a>
+            <a href="services.html" class="block py-1.5">Services</a>
+            <a href="service-details.html" class="block py-1.5">Service Details</a>
+            <a href="tour-guides.html" class="block py-1.5">Tour Guides</a>
+          </div>
+        </div>
+
+        <div class="border-b border-forest-900/10 pb-3 dark:border-gold-400/10">
+          <button type="button" data-mobile-group-btn="mob-journal" aria-expanded="false" class="flex w-full items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.18em]">
+            <span>Journal &amp; Access</span>
+            <svg data-chevron class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="mob-journal" class="hidden mt-1 space-y-1 ps-3 text-sm">
+            <a href="blog.html" class="block py-1.5">Blog</a>
+            <a href="blog-details.html" class="block py-1.5">Blog Details</a>
+            <a href="coming-soon.html" class="block py-1.5">Coming Soon / Unveiling</a>
+            <a href="404.html" class="block py-1.5">404 Wayfinding</a>
+          </div>
+        </div>
+
+        <a href="contact.html" class="block py-2 text-xs font-semibold uppercase tracking-[0.18em]">Contact Us</a>
+        <a href="login.html" class="block py-2 text-xs font-semibold uppercase tracking-[0.18em]">Patron Sign In / Register</a>
+      </nav>
+
+      <div class="mt-6 space-y-3 border-t border-forest-900/10 pt-5 dark:border-gold-400/15">
+        <a href="booking.html" class="rr-btn-primary w-full">Reserve a Journey</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PAGE CONTENT (EXACTLY 6 UNIQUE SECTIONS) -->
+  <main id="main-content">
+
+    <!-- SECTION 1: ATLAS OVERVIEW HERO -->
+    <section class="relative min-h-[64vh] flex items-end overflow-hidden bg-forest-950 text-ivory">
+      <div class="absolute inset-0">
+        <img src="./assets/images/dst-hero-vista.jpg" alt="Granite spires of Torres del Paine catching first dawn sunlight in Patagonia" class="h-full w-full object-cover opacity-65">
+        <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/55 to-transparent"></div>
+      </div>
+      <div class="relative z-10 rr-container py-16 lg:py-20" data-reveal>
+        <span class="rr-eyebrow !text-gold-300">Global &amp; Domestic Atlas</span>
+        <h1 class="mt-3 max-w-4xl font-serif text-4xl sm:text-6xl font-medium leading-[1.08]">
+          Sacred Landscapes &amp; Living Heritage Regions
+        </h1>
+        <p class="mt-4 max-w-2xl text-base sm:text-lg text-sand-100/85">
+          Filter across domestic homeland sanctuaries and cross-continental cultural corridors by landscape, heritage style, or season.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MULTI-FACET FILTER BAR & DESTINATION GALLERY -->
+    <section class="py-16 lg:py-24">
+      <div class="rr-container">
+        <!-- Filter Controls -->
+        <div class="rr-card-sand p-5 sm:p-7 mb-12 space-y-5" data-reveal>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Scope filter">
+              <button type="button" data-dest-scope="all" class="rr-pill is-active">All Destinations</button>
+              <button type="button" data-dest-scope="domestic" class="rr-pill">Domestic Heritage</button>
+              <button type="button" data-dest-scope="international" class="rr-pill">International</button>
+            </div>
+            <span id="dest-result-count" class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">9 Destinations Shown</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <input id="dest-search-input" type="search" placeholder="Search city, region, UNESCO site..." class="rr-input" aria-label="Search destinations">
+            <select id="dest-region-select" class="rr-input" aria-label="Filter by region">
+              <option value="all">All Regions</option>
+              <option value="asia">East &amp; Southeast Asia</option>
+              <option value="mena">Middle East &amp; North Africa</option>
+              <option value="americas">North &amp; South America</option>
+              <option value="europe">Mediterranean &amp; Europe</option>
+              <option value="south-asia">South &amp; Central Asia</option>
+            </select>
+            <select id="dest-vibe-select" class="rr-input" aria-label="Filter by terrain or theme">
+              <option value="all">All Landscapes &amp; Themes</option>
+              <option value="sacred">Sacred Architecture</option>
+              <option value="mountain">Mountain &amp; Highland</option>
+              <option value="desert">Desert &amp; Canyon</option>
+              <option value="coastal">Coastal &amp; Culinary</option>
+            </select>
+            <button id="dest-reset-filters" type="button" class="rr-btn-outline !py-3">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- 9 Destinations Grid -->
+        <div id="destinations-grid" class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <article data-dest-card data-scope="international" data-region="asia" data-vibe="sacred,mountain" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-1-kyoto.jpg" alt="Vermilion autumn foliage framing the wooden stage of Kiyomizu-dera Temple in Kyoto" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Japan · East Asia</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Kyoto &amp; Nara Sanctuaries</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Seventeen UNESCO Zen gardens, wooden craft machiya, and quiet Kiso mountain trails.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="itinerary.html?route=kyoto-nakasendo" class="rr-editorial-link">View 8-Day Plan</a>
+                <a href="booking.html?destination=Kyoto" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="mena" data-vibe="desert,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-2-fez.jpg" alt="Intricate zellige mosaic tiles and carved stucco inside Bou Inania Madrasa in Fez" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Morocco · North Africa</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Fez, Atlas &amp; Draa Oasis</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Medieval guild medinas, earthen kasbah fortresses, and star-lit Saharan desert dunes.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="itinerary.html?route=atlas-sahara" class="rr-editorial-link">View 9-Day Plan</a>
+                <a href="booking.html?destination=Morocco" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="americas" data-vibe="mountain,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-3-cusco.jpg" alt="Monumental stone agricultural terraces rising beneath Inca citadel at Ollantaytambo" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Peru · Andes</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Cusco &amp; The Sacred Valley</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Cyclopean stone terraces, Quechua weaving villages, and cloud-forest mountain citadels.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="itinerary.html?route=sacred-valley" class="rr-editorial-link">View 10-Day Plan</a>
+                <a href="booking.html?destination=Peru" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="south-asia" data-vibe="desert,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-4-jaipur.jpg" alt="Honeycomb pink sandstone windows of Hawa Mahal Palace illuminated in Jaipur" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">India · Rajasthan</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Jaipur, Jodhpur &amp; Udaipur</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Rajput lake palaces, carved sandstone stepwells, and ancestral hand-block print ateliers.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="packages.html" class="rr-editorial-link">Explore Packages</a>
+                <a href="booking.html?destination=Rajasthan" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="europe" data-vibe="coastal,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-5-santorini.jpg" alt="Whitewashed Cycladic cliff dwellings and blue domes overlooking golden sunset caldera in Oia, Santorini" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Greece &amp; Sicily · Mediterranean</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Aegean Citadels &amp; Sicily</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Bronze-Age maritime harbors, knights' stone streets, and slow vineyard dining above limestone coves.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="packages.html" class="rr-editorial-link">Explore Packages</a>
+                <a href="booking.html?destination=Mediterranean" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="south-asia" data-vibe="desert,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-6-samarkand.jpg" alt="Cobalt and turquoise tiled mausoleum portals along Shah-i-Zinda Avenue in Samarkand" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Uzbekistan · Silk Road</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Samarkand, Bukhara &amp; Khiva</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Turquoise Timurid domes, desert caravanserais, and Margilan silk ikat weaving studios.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="packages.html" class="rr-editorial-link">Explore Packages</a>
+                <a href="booking.html?destination=Uzbekistan" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="international" data-region="americas" data-vibe="coastal,mountain" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-7-oaxaca.jpg" alt="Calcified mineral infinity terraces of Hierve el Agua overlooking Oaxacan mountain valleys" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-forest-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-300">International</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Mexico · Mesoamerica</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Oaxaca Valleys &amp; Monte Albán</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Zapotec mountaintop plazas, Barro Negro pottery kilns, and ancestral seven-mole kitchens.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="experiences.html" class="rr-editorial-link">Culinary Tours</a>
+                <a href="booking.html?destination=Oaxaca" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="domestic" data-region="americas" data-vibe="desert,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-dom-1.jpg" alt="Crimson sandstone Cathedral Rock rising above desert canyons in Sedona at sunset" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-terracotta-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-ivory">Domestic Heritage</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Domestic · Southwest</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Red Sandstone Canyons &amp; Pueblos</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Cliff dwellings, thousand-year earthen pueblos, dark-sky observatories, and canyon horsemanship.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="experiences.html" class="rr-editorial-link">Trail Experiences</a>
+                <a href="booking.html?destination=Domestic%20Southwest" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+
+          <article data-dest-card data-scope="domestic" data-region="americas" data-vibe="coastal,sacred" class="rr-card overflow-hidden flex flex-col" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden relative">
+              <img src="./assets/images/dst-dom-3.jpg" alt="Ancient moss-draped live oak avenue in historic Savannah Georgia at golden dusk" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 hover:scale-105">
+              <span class="absolute top-4 start-4 rounded-full bg-terracotta-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-ivory">Domestic Heritage</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Domestic · Lowcountry</p>
+                <h2 class="mt-1 font-serif text-2xl font-medium">Lowcountry Mansions &amp; Sea Islands</h2>
+                <p class="mt-2 text-sm text-ink-muted dark:text-sand-200">Gullah Geechee basketry lineages, eighteenth-century townhouse squares, and maritime kitchens.</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-forest-900/10 pt-4 dark:border-gold-400/15">
+                <a href="packages.html" class="rr-editorial-link">View Circuit</a>
+                <a href="booking.html?destination=Lowcountry" class="text-xs font-semibold text-terracotta-500 dark:text-gold-400">Inquire →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="dest-empty-state" class="hidden rr-card-sand mt-8 p-12 text-center space-y-3">
+          <h3 class="font-serif text-2xl">No Coordinates Matched Your Filter</h3>
+          <p class="text-sm text-ink-muted dark:text-sand-200">Try clearing one filter or invite our curators to chart a private custom route.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DOMESTIC HERITAGE SPOTLIGHT -->
+    <section class="bg-sand-100/75 py-20 lg:py-28 dark:bg-forest-900/60">
+      <div class="rr-container">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5 space-y-5" data-reveal>
+            <span class="rr-eyebrow">Closer To Home</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium">Domestic Heritage Chapters Without Long-Haul Flights</h2>
+            <p class="text-base text-ink-muted dark:text-sand-200">
+              Ancient traditions flourish within closer borders too — from multi-story adobe living communities in Taos to misty Appalachian ballad valleys and emerald highland lochs.
+            </p>
+            <div class="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+              <div class="rr-card p-5">
+                <span class="block font-serif text-xl font-medium">Taos &amp; Santa Fe</span>
+                <span class="mt-1 block text-xs text-ink-muted dark:text-sand-300">1,000-year continuous adobe craft</span>
+              </div>
+              <div class="rr-card p-5">
+                <span class="block font-serif text-xl font-medium">Blue Ridge Crafts</span>
+                <span class="mt-1 block text-xs text-ink-muted dark:text-sand-300">Folklore, luthier studios &amp; ridge trails</span>
+              </div>
+            </div>
+            <a href="booking.html?destination=Domestic%20Heritage" class="rr-btn-primary">Plan Domestic Circuit</a>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 gap-5" data-reveal>
+            <div class="space-y-5">
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+                <img src="./assets/images/dst-dom-4.jpg" alt="Multi-tiered earth-toned adobe dwellings of historic Taos Pueblo beneath sunlit desert skies" loading="lazy" class="h-full w-full object-cover">
+              </div>
+              <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-lg">
+                <img src="./assets/images/dst-8-chiangmai.jpg" alt="Golden Lanna chedi spire glistening above misty mountain forests in northern Thailand" loading="lazy" class="h-full w-full object-cover">
+              </div>
+            </div>
+            <div class="space-y-5 pt-8">
+              <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-lg">
+                <img src="./assets/images/dst-dom-2.jpg" alt="Layered blue ridges rising through early morning autumn mist along mountain trails" loading="lazy" class="h-full w-full object-cover">
+              </div>
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl shadow-lg">
+                <img src="./assets/images/dst-9-scotland.jpg" alt="Dramatic emerald cliffs and winding ridge paths of Quiraing on the Isle of Skye" loading="lazy" class="h-full w-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERNATIONAL REGIONAL BRIEFING TABS -->
+    <section class="py-20 lg:py-28">
+      <div class="rr-container">
+        <div class="max-w-2xl space-y-3 mb-10" data-reveal>
+          <span class="rr-eyebrow">Regional Intelligence</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium">Climate Windows &amp; Transit Architecture</h2>
+        </div>
+
+        <div data-tab-group class="rr-card p-6 sm:p-10" data-reveal>
+          <div class="flex flex-wrap gap-2.5 border-b border-forest-900/10 pb-6 dark:border-gold-400/15" role="tablist">
+            <button type="button" data-tab-btn="asia-tab" aria-selected="true" class="rr-pill is-active">East &amp; Southeast Asia</button>
+            <button type="button" data-tab-btn="mena-tab" aria-selected="false" class="rr-pill">MENA &amp; Silk Road</button>
+            <button type="button" data-tab-btn="americas-tab" aria-selected="false" class="rr-pill">Americas &amp; Europe</button>
+          </div>
+
+          <div data-tab-panel="asia-tab" class="pt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Optimal Months</span><p class="mt-2 font-serif text-xl">March–May &amp; October–November</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Cherry blossom stillness and crisp maple harvests with low valley humidity.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Transit Cadence</span><p class="mt-2 font-serif text-xl">Shinkansen + Private Drivers</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Green Car high-speed rail combined with luggage forwarding ahead of every trail.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Signature Stays</span><p class="mt-2 font-serif text-xl">Cedar Ryokans &amp; Garden Machiya</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Private onsen springs and family-owned wooden heritage inns.</p></div>
+          </div>
+
+          <div data-tab-panel="mena-tab" class="hidden pt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Optimal Months</span><p class="mt-2 font-serif text-xl">March–May &amp; September–November</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Balmy desert evenings and blooming pomegranate orchards across oasis valleys.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Transit Cadence</span><p class="mt-2 font-serif text-xl">4x4 Overland &amp; High-Speed Rail</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Cross Atlas mountain passes in comfort or ride Afrosiyob rail across Uzbekistan.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Signature Stays</span><p class="mt-2 font-serif text-xl">Restored Riads &amp; Desert Camps</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Quiet zellige courtyard mansions and astronomer-guided dune sanctuaries.</p></div>
+          </div>
+
+          <div data-tab-panel="americas-tab" class="hidden pt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Optimal Months</span><p class="mt-2 font-serif text-xl">April–October (Andes) / May–Sep (Europe)</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Clear sunlit highland horizons and celebratory regional harvests.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Transit Cadence</span><p class="mt-2 font-serif text-xl">Vintage Trains &amp; Coastal Yachts</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Gradual valley acclimatization routes and private Mediterranean crossings.</p></div>
+            <div><span class="text-xs uppercase tracking-widest text-terracotta-500 dark:text-gold-400">Signature Stays</span><p class="mt-2 font-serif text-xl">Colonial Haciendas &amp; Palazzi</p><p class="mt-1 text-sm text-ink-muted dark:text-sand-200">Sixteenth-century cloisters and historic agricultural estates.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SEASONAL TRAVEL ALMANAC -->
+    <section class="bg-sand-100/75 py-20 lg:py-28 dark:bg-forest-900/60">
+      <div class="rr-container">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-14" data-reveal>
+          <span class="rr-eyebrow">Four Seasons</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium">Travel by Blossom, Harvest &amp; Solstice</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rr-card overflow-hidden" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden"><img src="./assets/images/dst-season-spring.jpg" alt="White Himeji Castle surrounded by pale pink spring cherry blossoms" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Spring · Mar – May</span><h3 class="mt-1 font-serif text-xl font-medium">Blossom &amp; Citrus Courtyard</h3><p class="mt-2 text-xs text-ink-muted dark:text-sand-200">Kyoto, Himeji, Seville orange blossoms &amp; Atlas valley springs.</p></div>
+          </article>
+          <article class="rr-card overflow-hidden" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden"><img src="./assets/images/dst-season-summer.jpg" alt="Emerald Norwegian fjord walls with cascading waterfalls in summer light" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Summer · Jun – Aug</span><h3 class="mt-1 font-serif text-xl font-medium">Nordic Fjords &amp; High Andes</h3><p class="mt-2 text-xs text-ink-muted dark:text-sand-200">Dry Sacred Valley skies, Dolomites ridges &amp; northern midnight light.</p></div>
+          </article>
+          <article class="rr-card overflow-hidden" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden"><img src="./assets/images/dst-season-autumn.jpg" alt="Cypress-lined Tuscan hill road rising above golden morning valley mist" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Autumn · Sep – Nov</span><h3 class="mt-1 font-serif text-xl font-medium">Olive Press &amp; Silk Road</h3><p class="mt-2 text-xs text-ink-muted dark:text-sand-200">Tuscany harvests, Oaxaca Día de Muertos &amp; crisp Bukhara mornings.</p></div>
+          </article>
+          <article class="rr-card overflow-hidden" data-reveal>
+            <div class="aspect-[4/3] overflow-hidden"><img src="./assets/images/dst-season-winter.jpg" alt="Sandstone columns of Philae Temple reflecting in tranquil Nile river waters" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-500 dark:text-gold-400">Winter · Dec – Feb</span><h3 class="mt-1 font-serif text-xl font-medium">Nile Suns &amp; Royal Palaces</h3><p class="mt-2 text-xs text-ink-muted dark:text-sand-200">Aswan feluccas, Rajasthan forts &amp; calm Saharan nights.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE DESTINATION CURATION MATCHER -->
+    <section class="py-20 lg:py-28">
+      <div class="rr-container">
+        <div class="rr-card bg-forest-900 text-ivory p-8 sm:p-12 lg:p-16" data-reveal>
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="rr-eyebrow !text-gold-300">Route Matcher</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium">Uncertain Which Horizon Calls Next?</h2>
+              <p class="text-sm sm:text-base text-sand-200/85">Select the atmosphere calling to you right now and receive an instant curatorial recommendation.</p>
+            </div>
+            <div class="lg:col-span-6 space-y-5">
+              <form id="dest-matcher-form" class="flex flex-col sm:flex-row gap-3">
+                <label for="matcher-mood" class="sr-only">Choose travel atmosphere</label>
+                <select id="matcher-mood" name="mood" class="w-full rounded-full border border-gold-400/30 bg-forest-950 px-5 py-3.5 text-sm text-ivory outline-none focus:border-gold-400">
+                  <option value="desert-heritage">Sunlit Sandstone, Kasbahs &amp; Desert Stars</option>
+                  <option value="mountain-spiritual">Misty Peaks, Wooden Temples &amp; Walking Trails</option>
+                  <option value="culinary-coastal">Heirloom Kitchens, Olive Groves &amp; Ancient Harbors</option>
+                </select>
+                <button type="submit" class="rr-btn-gold shrink-0">Match Me</button>
+              </form>
+
+              <div id="dest-matcher-result" class="hidden rounded-2xl border border-gold-400/35 bg-forest-950/90 p-6 space-y-2">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-gold-300">Recommended Sanctuary</span>
+                <h3 data-match-title class="font-serif text-2xl font-medium text-ivory"></h3>
+                <p data-match-desc class="text-sm text-sand-200/85"></p>
+                <a data-match-link href="itinerary.html" class="inline-block pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 hover:text-ivory">Inspect Full Route →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- EDITORIAL FOOTER -->
+  <footer class="border-t border-gold-400/20 bg-forest-950 text-ivory">
+    <div class="rr-container py-16 lg:py-20">
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
+        <!-- Brand & Pledge -->
+        <div class="lg:col-span-4 space-y-5">
+          <a href="index.html" class="inline-flex items-center gap-3">
+            
+  <svg class="h-9 w-9 shrink-0 text-terracotta-500 dark:text-gold-400" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+    <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.5"/>
+    <path d="M20 5V35M5 20H35" stroke="currentColor" stroke-width="1" opacity="0.35"/>
+    <path d="M20 8L23.5 16.5L32 20L23.5 23.5L20 32L16.5 23.5L8 20L16.5 16.5L20 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+  </svg>
+
+            <div>
+              <span class="block font-serif text-2xl font-semibold text-ivory">RoamRoots</span>
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-400">Cultural &amp; Heritage Atelier</span>
+            </div>
+          </a>
+          <p class="max-w-sm text-sm leading-relaxed text-sand-200/80">
+            Crafting unhurried cultural expeditions, scholar-led field immersion, and regenerative heritage preservation across five continents since 2016.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="blog.html" aria-label="RoamRoots Editorial Journal" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/25 text-sand-100 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-forest-950">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </a>
+            <a href="destinations.html" aria-label="Explore World Atlas" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/25 text-sand-100 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-forest-950">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </a>
+            <a href="contact.html" aria-label="Contact Concierge" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-400/25 text-sand-100 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-forest-950">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Journeys -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Journeys</h3>
+          <ul class="space-y-2.5 text-sm text-sand-200/85">
+            <li><a href="index.html" class="transition-colors hover:text-gold-300">Home 1 · General</a></li>
+            <li><a href="home-2.html" class="transition-colors hover:text-gold-300">Home 2 · Niche Heritage</a></li>
+            <li><a href="destinations.html" class="transition-colors hover:text-gold-300">Destinations</a></li>
+            <li><a href="experiences.html" class="transition-colors hover:text-gold-300">Experiences</a></li>
+            <li><a href="packages.html" class="transition-colors hover:text-gold-300">Travel Packages</a></li>
+            <li><a href="itinerary.html" class="transition-colors hover:text-gold-300">Detailed Itineraries</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: House & Stories -->
+        <div class="lg:col-span-2 space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">House &amp; Stories</h3>
+          <ul class="space-y-2.5 text-sm text-sand-200/85">
+            <li><a href="about.html" class="transition-colors hover:text-gold-300">About Us</a></li>
+            <li><a href="services.html" class="transition-colors hover:text-gold-300">Services</a></li>
+            <li><a href="service-details.html" class="transition-colors hover:text-gold-300">Service Details</a></li>
+            <li><a href="tour-guides.html" class="transition-colors hover:text-gold-300">Tour Guides</a></li>
+            <li><a href="blog.html" class="transition-colors hover:text-gold-300">Editorial Blog</a></li>
+            <li><a href="blog-details.html" class="transition-colors hover:text-gold-300">Featured Story</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Concierge & Dispatch -->
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Concierge &amp; Private Dispatch</h3>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-sand-200/85 pb-2">
+            <li><a href="booking.html" class="transition-colors hover:text-gold-300">Private Booking</a></li>
+            <li><a href="contact.html" class="transition-colors hover:text-gold-300">Contact Us</a></li>
+            <li><a href="login.html" class="transition-colors hover:text-gold-300">Login / Register</a></li>
+            <li><a href="coming-soon.html" class="transition-colors hover:text-gold-300">Coming Soon</a></li>
+            <li><a href="404.html" class="transition-colors hover:text-gold-300">404 Wayfinding</a></li>
+          </ul>
+          <form data-newsletter-form data-success-msg="Subscribed to the RoamRoots Seasonal Almanac." class="space-y-2.5">
+            <label for="footer-newsletter" class="block text-xs text-sand-300/80">Receive seasonal monographs &amp; private collection openings.</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="footer-newsletter" type="email" required placeholder="your.email@domain.com" class="w-full rounded-full border border-gold-400/25 bg-forest-900 px-4 py-2.5 text-sm text-ivory placeholder:text-sand-300/50 outline-none focus:border-gold-400">
+              <button type="submit" class="rr-btn-gold shrink-0 !py-2.5 !px-5">Join</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-gold-400/15 pt-8 text-xs text-sand-300/75 sm:flex-row sm:items-center">
+        <p>&copy; 2026 RoamRoots Cultural Travel Atelier. All rights reserved.</p>
+        <p>5% of every commission directly endows local heritage craft guilds &amp; conservation archives.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/pages.js" defer></script>
+</body>
+</html>

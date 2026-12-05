@@ -1,0 +1,391 @@
+/**
+ * RoamRoots – Cultural Travel & Heritage Experiences
+ * Global UI Controller (Theme, RTL, Navigation, Drawer, Reveal, Wishlist, Toast)
+ */
+(function () {
+  'use strict';
+
+  const STORAGE_THEME = 'rr-theme';
+  const STORAGE_DIR = 'rr-dir';
+  const STORAGE_WISHLIST = 'rr-wishlist';
+  const STORAGE_USER = 'rr-patron';
+
+  const RoamRoots = {
+    init() {
+      this.initTheme();
+      this.initDirection();
+      this.initHeaderScroll();
+      this.initDropdowns();
+      this.initMobileDrawer();
+      this.initAccordions();
+      this.initReveal();
+      this.initWishlist();
+      this.initNewsletterForms();
+      this.highlightActiveNav();
+    },
+
+    initTheme() {
+      const root = document.documentElement;
+      const saved = localStorage.getItem(STORAGE_THEME);
+      const theme = saved === 'dark' ? 'dark' : 'light';
+      this.applyTheme(theme, false);
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.classList.contains('dark') ? 'light' : 'dark';
+          this.applyTheme(next, true);
+        });
+      });
+    },
+
+    applyTheme(theme, notify) {
+      const root = document.documentElement;
+      const isDark = theme === 'dark';
+      root.classList.toggle('dark', isDark);
+      localStorage.setItem(STORAGE_THEME, theme);
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        const sun = btn.querySelector('[data-icon-sun]');
+        const moon = btn.querySelector('[data-icon-moon]');
+        if (sun && moon) {
+          sun.classList.toggle('hidden', !isDark);
+          moon.classList.toggle('hidden', isDark);
+        }
+      });
+
+      if (notify) {
+        this.toast(isDark ? 'Midnight Heritage theme enabled' : 'Sunlit Ivory theme enabled');
+      }
+    },
+
+    initDirection() {
+      const saved = localStorage.getItem(STORAGE_DIR) || 'ltr';
+      this.applyDirection(saved, false);
+
+      document.querySelectorAll('[data-dir-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr';
+          const next = current === 'rtl' ? 'ltr' : 'rtl';
+          this.applyDirection(next, true);
+        });
+      });
+    },
+
+    applyDirection(dir, notify) {
+      const root = document.documentElement;
+      const isRtl = dir === 'rtl';
+      root.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+      root.setAttribute('lang', isRtl ? 'ar' : 'en');
+      localStorage.setItem(STORAGE_DIR, isRtl ? 'rtl' : 'ltr');
+
+      document.querySelectorAll('[data-dir-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isRtl));
+        const label = btn.querySelector('[data-dir-label]');
+        if (label) label.textContent = isRtl ? 'LTR' : 'RTL';
+      });
+
+      if (notify) {
+        this.toast(isRtl ? 'RTL layout enabled (Right-to-Left)' : 'LTR layout enabled (Left-to-Right)');
+      }
+    },
+
+    initHeaderScroll() {
+      const header = document.getElementById('site-header');
+      if (!header) return;
+      const onScroll = () => {
+        header.classList.toggle('rr-header-scrolled', window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    },
+
+    initDropdowns() {
+      const containers = document.querySelectorAll('[data-dropdown]');
+      if (!containers.length) return;
+
+      const closeAll = (except) => {
+        containers.forEach((box) => {
+          if (box === except) return;
+          const btn = box.querySelector('[data-dropdown-trigger]');
+          const menu = box.querySelector('[data-dropdown-menu]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (menu) {
+            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          }
+        });
+      };
+
+      containers.forEach((box) => {
+        const btn = box.querySelector('[data-dropdown-trigger]');
+        const menu = box.querySelector('[data-dropdown-menu]');
+        if (!btn || !menu) return;
+
+        let closeTimer = null;
+
+        const openMenu = () => {
+          clearTimeout(closeTimer);
+          closeAll(box);
+          btn.setAttribute('aria-expanded', 'true');
+          menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        };
+
+        const scheduleClose = () => {
+          closeTimer = setTimeout(() => {
+            btn.setAttribute('aria-expanded', 'false');
+            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          }, 140);
+        };
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          if (expanded) closeAll(null);
+          else openMenu();
+        });
+
+        box.addEventListener('mouseenter', openMenu);
+        box.addEventListener('mouseleave', scheduleClose);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-dropdown]')) {
+          closeAll(null);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll(null);
+      });
+    },
+
+    initMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      if (!drawer || !openBtn) return;
+
+      const setOpen = (isOpen) => {
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+        openBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          drawer.classList.remove('pointer-events-none', 'opacity-0');
+          drawer.querySelector('[data-drawer-panel]')?.classList.remove('translate-x-full', 'rtl:-translate-x-full');
+          backdrop?.classList.remove('opacity-0');
+          document.body.style.overflow = 'hidden';
+        } else {
+          drawer.querySelector('[data-drawer-panel]')?.classList.add('translate-x-full', 'rtl:-translate-x-full');
+          backdrop?.classList.add('opacity-0');
+          document.body.style.overflow = '';
+          setTimeout(() => drawer.classList.add('pointer-events-none', 'opacity-0'), 280);
+        }
+      };
+
+      openBtn.addEventListener('click', () => setOpen(true));
+      closeBtn?.addEventListener('click', () => setOpen(false));
+      backdrop?.addEventListener('click', () => setOpen(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+          setOpen(false);
+        }
+      });
+
+      drawer.querySelectorAll('[data-mobile-group-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-mobile-group-btn');
+          const list = document.getElementById(targetId);
+          if (!list) return;
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          list.classList.toggle('hidden', expanded);
+          btn.querySelector('[data-chevron]')?.classList.toggle('rotate-180', !expanded);
+        });
+      });
+    },
+
+    initAccordions() {
+      document.querySelectorAll('[data-accordion-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.rr-accordion-item');
+          if (!item) return;
+          const group = item.closest('[data-accordion-group]');
+          const wasOpen = item.classList.contains('is-open');
+
+          if (group && group.getAttribute('data-accordion-single') !== 'false') {
+            group.querySelectorAll('.rr-accordion-item.is-open').forEach((other) => {
+              if (other !== item) {
+                other.classList.remove('is-open');
+                other.querySelector('[data-accordion-trigger]')?.setAttribute('aria-expanded', 'false');
+                other.querySelector('[data-accordion-icon]')?.classList.remove('rotate-45');
+              }
+            });
+          }
+
+          item.classList.toggle('is-open', !wasOpen);
+          btn.setAttribute('aria-expanded', String(!wasOpen));
+          item.querySelector('[data-accordion-icon]')?.classList.toggle('rotate-45', !wasOpen);
+        });
+      });
+    },
+
+    initReveal() {
+      const els = document.querySelectorAll('[data-reveal]');
+      if (!els.length) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+        return;
+      }
+
+      document.documentElement.classList.add('rr-reveal-active');
+
+      const revealVisible = () => {
+        els.forEach((el) => {
+          if (el.getAttribute('data-reveal') === 'visible') return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.setAttribute('data-reveal', 'visible');
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-reveal', 'visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      revealVisible();
+      els.forEach((el) => {
+        if (el.getAttribute('data-reveal') !== 'visible') observer.observe(el);
+      });
+      window.addEventListener('scroll', revealVisible, { passive: true });
+    },
+
+    getWishlist() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_WISHLIST) || '[]');
+      } catch {
+        return [];
+      }
+    },
+
+    saveWishlist(list) {
+      localStorage.setItem(STORAGE_WISHLIST, JSON.stringify(list));
+      this.syncWishlistUI();
+    },
+
+    initWishlist() {
+      this.syncWishlistUI();
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wishlist-btn]');
+        if (!btn) return;
+        e.preventDefault();
+        const itemTitle = btn.getAttribute('data-wishlist-btn');
+        if (!itemTitle) return;
+        const list = this.getWishlist();
+        const idx = list.indexOf(itemTitle);
+        if (idx === -1) {
+          list.push(itemTitle);
+          this.toast(`Saved "${itemTitle}" to your curation shortlist`);
+        } else {
+          list.splice(idx, 1);
+          this.toast(`Removed "${itemTitle}" from shortlist`);
+        }
+        this.saveWishlist(list);
+      });
+    },
+
+    syncWishlistUI() {
+      const list = this.getWishlist();
+      document.querySelectorAll('[data-wishlist-count]').forEach((el) => {
+        el.textContent = String(list.length);
+        el.classList.toggle('hidden', list.length === 0);
+      });
+      document.querySelectorAll('[data-wishlist-btn]').forEach((btn) => {
+        const itemTitle = btn.getAttribute('data-wishlist-btn');
+        const active = list.includes(itemTitle);
+        btn.classList.toggle('is-saved', active);
+        btn.setAttribute('aria-pressed', String(active));
+        const label = btn.querySelector('[data-wishlist-label]');
+        if (label) label.textContent = active ? 'Saved in Shortlist' : 'Add to Shortlist';
+      });
+    },
+
+    initNewsletterForms() {
+      document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input[type="email"]');
+          const email = input ? input.value.trim() : '';
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            this.toast('Please enter a valid email address.', 'error');
+            input?.focus();
+            return;
+          }
+          const msg = form.getAttribute('data-success-msg') || 'Welcome to the RoamRoots Private Dispatch.';
+          this.toast(msg);
+          form.reset();
+        });
+      });
+    },
+
+    highlightActiveNav() {
+      const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('header a[href], #mobile-drawer a[href]').forEach((a) => {
+        const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0].toLowerCase();
+        if (href && href === file) {
+          a.classList.add('text-terracotta-500', 'dark:text-gold-300', 'font-semibold');
+        }
+      });
+    },
+
+    toast(message, variant) {
+      let box = document.getElementById('rr-toast');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'rr-toast';
+        box.setAttribute('role', 'status');
+        box.setAttribute('aria-live', 'polite');
+        box.className = 'rr-toast rounded-2xl border border-gold-400/35 bg-forest-950 px-5 py-3.5 text-sm text-ivory shadow-2xl';
+        document.body.appendChild(box);
+      }
+      box.textContent = message;
+      box.style.borderColor = variant === 'error' ? '#D27654' : 'rgba(209, 176, 108, 0.45)';
+      box.classList.add('is-visible');
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => {
+        box.classList.remove('is-visible');
+      }, 3400);
+    },
+
+    getPatron() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USER) || 'null');
+      } catch {
+        return null;
+      }
+    },
+
+    setPatron(user) {
+      if (user) localStorage.setItem(STORAGE_USER, JSON.stringify(user));
+      else localStorage.removeItem(STORAGE_USER);
+    }
+  };
+
+  window.RoamRoots = RoamRoots;
+  document.addEventListener('DOMContentLoaded', () => RoamRoots.init());
+})();
